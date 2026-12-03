@@ -5,7 +5,7 @@
 	<meta charset="utf-8">
 	<meta content="width=device-width, initial-scale=1.0" name="viewport">
 	<title>Our Clinics - SAI CLINIC</title>
-	<meta name="description" content="SAI CLINIC - 7 branches across Tamil Nadu. Comprehensive healthcare services in Kavaraipettai, Chennai. All clinics open 08:00 AM - 10:00 PM.">
+	<meta name="description" content="SAI CLINIC - 7 branches across Tamil Nadu, including Vengal. Find clinic locations, contact details, services and opening hours.">
 	<meta name="keywords" content="Sai Clinic, SAI MEDICALS, Kavaraipettai, Chennai, clinics, 7 branches, doctors, lab, X-ray, ECG">
 
 	<link href="assets/img/favicon.png" rel="icon">
@@ -1462,7 +1462,7 @@
 						<div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
 							<h1 class="heading-title">Our Clinics</h1>
 							<p class="mb-0">
-								SAI CLINIC has grown into a network of 7 successful clinics across different locations,
+								SAI CLINIC has grown into a network of 7 clinics across different locations,
 								providing quality healthcare to thousands of patients. Find a clinic near you.
 							</p>
 						</div>
@@ -1512,7 +1512,7 @@
 				<div class="section-header-news" data-aos="fade-up" data-aos-delay="100">
 					<span class="news-tag">● BREAKING</span>
 					<h2>Find a Clinic Near You</h2>
-					<p>We have 7 clinics across different locations to serve you better. All clinics open from 08:00 AM to 10:00 PM.</p>
+					<p>We have 7 clinics across different locations to serve you better. Opening hours may vary by branch. Please check each clinic for details.</p>
 				</div>
 
 				<div class="row g-4">
@@ -1691,28 +1691,40 @@
 						</div>
 					</div>
 
-					<!-- Clinic 7: COMING SOON -->
+					<!-- Clinic 7: SAI CLINIC - Vengal -->
 					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
-						<div class="clinic-card coming-soon">
+						<div class="clinic-card featured">
 							<div class="clinic-header">
 								<h3>SAI CLINIC</h3>
-								<span class="clinic-type">📍 New Branch</span>
+								<span class="clinic-type">📍 Vengal</span>
 								<span class="clinic-number">#7</span>
 							</div>
 							<div class="clinic-body">
-								<span class="coming-icon">
-									<i class="bi bi-rocket-takeoff-fill"></i>
-								</span>
-								<h4>Coming Soon!</h4>
-								<p>We are expanding our healthcare network! A brand new SAI CLINIC branch is opening soon to serve you better.</p>
-								<span class="coming-badge">
-									<i class="bi bi-bell-fill"></i> Stay Tuned
-								</span>
+								<div class="clinic-address">
+									<i class="bi bi-geo-alt"></i>
+									<p>SAI CLINIC, Vengal<br>Vengal, Tamil Nadu, India</p>
+								</div>
+								<div class="clinic-phone">
+									<i class="bi bi-telephone"></i>
+									<a href="tel:+918754240767">+91 87542 40767</a>
+								</div>
+								<div class="clinic-actions">
+									<button class="btn-visit" data-clinic="vengal">
+										<i class="bi bi-eye"></i> Visit
+									</button>
+									<a href="https://maps.app.goo.gl/mWeCEEBxJJrcVcba9" target="_blank" rel="noopener noreferrer" class="btn-map">
+										<i class="bi bi-map"></i> Directions
+									</a>
+									<a href="https://wa.me/918754240767?text=Hi%20SAI%20CLINIC%20Vengal%2C%20I%20would%20like%20to%20know%20more" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-clinic">
+										<i class="bi bi-whatsapp"></i> WhatsApp
+									</a>
+								</div>
 							</div>
 						</div>
 					</div>
-
 				</div>
+
+			</div>
 			</div>
 		</section>
 
@@ -1895,8 +1907,7 @@
 	<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 	<script src="assets/js/main.js"></script>
 
-	<script>
-				// ==========================================
+	<script>// ==========================================
 				// CLINIC DATA — FULL DETAILS
 				// ==========================================
 				const clinicData = {
@@ -1988,6 +1999,26 @@
 							{ name: "Dr. D. Tharun", specialty: "Pulmonology", availability: "Tue, Fri 5 PM - 8 PM" },
 							{ name: "Dr. V. Pratheepkumar", specialty: "General Medicine", availability: "Wed, Sat 10 AM - 2 PM" }
 						]
+					},
+					vengal: {
+						name: "SAI CLINIC — Vengal (7th Branch)",
+						location: "Vengal, Tamil Nadu",
+						address: "SAI CLINIC, Vengal, Vengal, Tamil Nadu, India. Street address and PIN code will be updated soon.",
+						phone: "+91 87542 40767",
+						phoneRaw: "+918754240767",
+						whatsapp: "918754240767",
+						mapLink: "https://maps.app.goo.gl/mWeCEEBxJJrcVcba9",
+						timing: "09:00 AM - 09:00 PM (All Days)",
+						services: [
+							"General Medicine",
+							"Women's Healthcare",
+							"Children's Healthcare",
+							"Skin and Hair Care",
+							"Orthopaedic Care — Bone and Joint Care",
+							"Diabetes Care",
+							"ECG Services"
+						],
+						doctors: []
 					}
 				};
 
@@ -2019,7 +2050,7 @@
 							`;
 						});
 					} else {
-						doctorsHtml = `<p style="color:#777; font-size:0.95rem;">Doctor details will be updated soon.</p>`;
+						doctorsHtml = `<p style="color:#777; font-size:0.95rem;">Doctor names and consultation schedules will be updated soon. Please contact the clinic for current availability.</p>`;
 					}
 
 					modalContent.innerHTML = `
@@ -2067,6 +2098,17 @@
 								</span>
 							</div>
 
+
+							<!-- Services Section -->
+							${data.services && data.services.length ? `
+							<div class="modal-section">
+								<div class="modal-section-title">
+									<i class="bi bi-heart-pulse-fill"></i> Healthcare Services
+								</div>
+								<ul style="margin:0; padding-left:22px; color:#555; line-height:1.9;">
+									${data.services.map(service => `<li>${service}</li>`).join('')}
+								</ul>
+							</div>` : ''}
 							<!-- Doctors Section -->
 							<div class="modal-section">
 								<div class="modal-section-title">
@@ -2251,8 +2293,7 @@
 					});
 
 					console.log('SAI CLINIC — 7 branches with full details modal ready!');
-				});
-	</script>
+				});</script>
 
 </body>
 </html>
