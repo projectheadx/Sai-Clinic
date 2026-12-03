@@ -509,6 +509,40 @@
 			cursor: pointer;
 		}
 
+
+		.article-share-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin: 0 0 24px
+		}
+
+			.article-share-toolbar button {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				border: 0;
+				border-radius: 8px;
+				padding: 10px 16px;
+				color: #fff;
+				font-weight: 600;
+				cursor: pointer;
+				font-size: .9rem
+			}
+
+			.article-share-toolbar .copy-post-link {
+				background: #0e7c7b
+			}
+
+			.article-share-toolbar .whatsapp-post-share {
+				background: #25D366
+			}
+
+			.article-share-toolbar button:hover {
+				opacity: .9;
+				color: #fff
+			}
+
 		/* Blog List Section */
 		.blog-list-section {
 			padding: 60px 0;
@@ -638,7 +672,7 @@
 									<span><i class="bi bi-person"></i> Dr. Samraj</span>
 									<span><i class="bi bi-tag"></i> Health Camp</span>
 								</div>
-								<h3>Free Eye Screening Camp at SAI CLINIC Kannikaiper</h3>
+								<h3 role="button" tabindex="0" style="cursor:pointer;" onclick="showArticle('article-eye-camp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showArticle('article-eye-camp');}">Free Eye Screening Camp at SAI CLINIC Kannikaiper</h3>
 								<p>SAI CLINIC conducted a free eye screening camp at Kannikaiper. Over 100 people benefited from the camp.</p>
 								<div class="blog-tags">
 									<span>Eye Care</span>
@@ -665,7 +699,7 @@
 									<span><i class="bi bi-person"></i> Dr. M. Karthikeyan</span>
 									<span><i class="bi bi-tag"></i> Health Camp</span>
 								</div>
-								<h3>Upcoming General Health Check-up Camp</h3>
+								<h3 role="button" tabindex="0" style="cursor:pointer;" onclick="showArticle('article-health-camp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showArticle('article-health-camp');}">Upcoming General Health Check-up Camp</h3>
 								<p>SAI CLINIC is organizing a free general health check-up camp at Arambakkam location. Stay tuned for more details.</p>
 								<div class="blog-tags">
 									<span>Health Checkup</span>
@@ -692,7 +726,7 @@
 									<span><i class="bi bi-person"></i> Dr. S. Sangami</span>
 									<span><i class="bi bi-tag"></i> Health Tips</span>
 								</div>
-								<h3>Diabetes Awareness Month - Know Your Risk</h3>
+								<h3 role="button" tabindex="0" style="cursor:pointer;" onclick="showArticle('article-diabetes')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showArticle('article-diabetes');}">Diabetes Awareness Month - Know Your Risk</h3>
 								<p>Learn about the early signs of diabetes, risk factors, and how SAI CLINIC can help you manage your health.</p>
 								<div class="blog-tags">
 									<span>Diabetes</span>
@@ -1166,22 +1200,49 @@
 	<script src="assets/js/main.js"></script>
 
 	<!-- Blog and Appointment Script -->
-	<script>// Blog navigation functions
-        function showBlogList() {
-            document.querySelectorAll('.article-section').forEach(function(el) {
-                el.classList.remove('active');
-            });
-            document.getElementById('blog-list').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+	<script>// Blog navigation with unique shareable URLs.
+        function getPostUrl(articleId) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('post', articleId);
+            url.hash = '';
+            return url.toString();
         }
 
-        function showArticle(articleId) {
+        function showBlogList(updateUrl = true) {
+            document.querySelectorAll('.article-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('blog-list').classList.remove('hidden');
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('post');
+                history.pushState({post:null}, '', url.pathname + url.search + url.hash);
+            }
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+
+        function showArticle(articleId, updateUrl = true) {
+            const article = document.getElementById(articleId);
+            if (!article || !article.classList.contains('article-section')) return;
             document.getElementById('blog-list').classList.add('hidden');
-            document.querySelectorAll('.article-section').forEach(function(el) {
-                el.classList.remove('active');
-            });
-            document.getElementById(articleId).classList.add('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelectorAll('.article-section').forEach(el => el.classList.remove('active'));
+            article.classList.add('active');
+            if (updateUrl) history.pushState({post:articleId}, '', getPostUrl(articleId));
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+
+        function copyPostLink(articleId) {
+            const link = getPostUrl(articleId);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(link).then(() => {
+                    Swal.fire({toast:true, position:'top-end', icon:'success', title:'Blog link copied!', showConfirmButton:false, timer:1800});
+                }).catch(() => window.prompt('Copy this blog post link:', link));
+            } else {
+                window.prompt('Copy this blog post link:', link);
+            }
+        }
+
+        function sharePostOnWhatsApp(articleId, title) {
+            const message = encodeURIComponent(title + '\\n' + getPostUrl(articleId));
+            window.open('https://wa.me/?text=' + message, '_blank', 'noopener,noreferrer');
         }
 
         // Image lightbox functions
@@ -1197,6 +1258,31 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.article-section').forEach(function(article) {
+                const articleId = article.id;
+                const titleNode = article.querySelector('.article-content h2');
+                const title = titleNode ? titleNode.textContent.trim() : 'SAI CLINIC Blog Post';
+                const back = article.querySelector('.back-btn');
+                if (back && !article.querySelector('.article-share-toolbar')) {
+                    const bar = document.createElement('div');
+                    bar.className = 'article-share-toolbar';
+                    bar.innerHTML = '<button type="button" class="copy-post-link"><i class="bi bi-link-45deg"></i> Copy Link</button><button type="button" class="whatsapp-post-share"><i class="bi bi-whatsapp"></i> Share on WhatsApp</button>';
+                    back.insertAdjacentElement('afterend', bar);
+                    bar.querySelector('.copy-post-link').addEventListener('click', () => copyPostLink(articleId));
+                    bar.querySelector('.whatsapp-post-share').addEventListener('click', () => sharePostOnWhatsApp(articleId, title));
+                }
+            });
+
+            const requestedPost = new URLSearchParams(window.location.search).get('post');
+            if (requestedPost) showArticle(requestedPost, false);
+
+            window.addEventListener('popstate', function() {
+                const postId = new URLSearchParams(window.location.search).get('post');
+                if (postId) showArticle(postId, false);
+                else showBlogList(false);
+            });
+
+
             // Blog read more buttons
             const readMoreButtons = document.querySelectorAll('.btn-read-more');
             readMoreButtons.forEach(function(button) {
